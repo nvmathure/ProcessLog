@@ -1,0 +1,83 @@
+{
+    "id": "wf-123",
+    "name": "Sample Workflow",
+    "startTime": "2025-08-14T10:00:00Z",
+    "endTime": "2025-08-14T10:30:00Z",
+    "identifiers": {
+        "correlationId": "corr-456",
+        "requestId": "req-789"
+    },
+    "properties": {
+        "environment": "production",
+        "region": "us-east"
+    },
+    "inputs": {
+        "orderId": {
+            "value": "ord-123",
+            "type": "string"
+        },
+        "quantity": {
+            "value": 5,
+            "type": "number"
+        }
+    },
+    "outputs": {
+        "orderStatus": {
+            "status": "processed",
+            "timestamp": "2025-08-14T10:29:55Z"
+        }
+    },
+    "status": "Completed",
+    "steps": [
+        {
+            "id": "step-1",
+            "name": "Validate Order",
+            "startTime": "2025-08-14T10:00:00Z",
+            "endTime": "2025-08-14T10:05:00Z",
+            "status": "Completed",
+            "properties": {
+                "validator": "OrderValidator-v1"
+            },
+            "inputs": {
+                "orderData": {
+                    "orderId": "ord-123"
+                }
+            },
+            "outputs": {
+                "validation": {
+                    "isValid": true
+                }
+            },
+            "logs": [
+                "Starting order validation",
+                "Order validation completed successfully"
+            ],
+            "children": [
+                {
+                    "id": "step-1-1",
+                    "name": "Check Inventory",
+                    "startTime": "2025-08-14T10:02:00Z",
+                    "endTime": "2025-08-14T10:03:00Z",
+                    "status": "Completed",
+                    "properties": {
+                        "service": "InventoryService"
+                    },
+                    "inputs": {
+                        "sku": {
+                            "id": "SKU123"
+                        }
+                    },
+                    "outputs": {
+                        "available": {
+                            "status": true
+                        }
+                    },
+                    "logs": [
+                        "Checking inventory levels",
+                        "Inventory check passed"
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,140 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Process Log Schema",
+    "description": "Schema definition for process log data transfer object",
+    "type": "object",
+    "$defs": {
+        "baseEntry": {
+            "type": "object",
+            "required": [
+                "id",
+                "name",
+                "startTime",
+                "endTime"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Unique identifier for the process or step"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the process or step"
+                },
+                "properties": {
+                    "type": "object",
+                    "description": "Additional properties for the process or step",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "inputs": {
+                    "type": "object",
+                    "description": "Input parameters for the process or step",
+                    "additionalProperties": {
+                        "type": "object"
+                    }
+                },
+                "outputs": {
+                    "type": "object",
+                    "description": "Output results from the process or step",
+                    "additionalProperties": {
+                        "type": "object"
+                    }
+                },
+                "startTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Timestamp when the process or step started"
+                },
+                "endTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Timestamp when the process or step ended"
+                }
+            }
+        },
+        "step": {
+            "type": "object",
+            "allOf": [
+                {
+                    "$ref": "#/$defs/baseStep"
+                }
+            ],
+            "properties": {
+                "children": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/baseStep"
+                    },
+                    "description": "Child steps of the current step"
+                }
+            }
+        },
+        "baseStep": {
+            "type": "object",
+            "allOf": [
+                {
+                    "$ref": "#/$defs/baseEntry"
+                }
+            ],
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "NotStarted",
+                        "Pending",
+                        "InProgress",
+                        "Completed",
+                        "Failed"
+                    ],
+                    "description": "Status of the step"
+                },
+                "logs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of messages or logs associated with the step"
+                }
+            },
+            "required": [
+                "status"
+            ]
+        }
+    },
+    "allOf": [
+        {
+            "$ref": "#/$defs/baseEntry"
+        }
+    ],
+    "properties": {
+        "identifiers": {
+            "type": "object",
+            "description": "Additional identifiers for the process",
+            "additionalProperties": {
+                "type": "string"
+            }
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "Started",
+                "InProgress",
+                "Completed",
+                "Failed"
+            ],
+            "description": "Current status of the process"
+        },
+        "steps": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/step"
+            },
+            "description": "Array of process steps"
+        }
+    },
+    "required": [
+        "status"
+    ]
+}
