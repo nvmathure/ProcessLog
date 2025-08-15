@@ -1,8 +1,8 @@
 namespace ProcessLog;
 
-public enum WorkflowStatus
+public enum ProcessStatus
 {
-    Started,
+    NotStarted,
     InProgress,
     Completed,
     Failed
